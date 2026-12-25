@@ -219,19 +219,11 @@ section{padding:96px 0}
 .res-card::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(242,118,46,.4),transparent 65%);bottom:-170px;right:-110px;pointer-events:none}
 .res-card h3{font-size:1.7rem;margin-bottom:8px;position:relative;z-index:1}
 .res-card>p{color:#bfe0ea;margin-bottom:26px;position:relative;z-index:1}
-.res-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative;z-index:1}
-.field{display:grid;gap:7px}
-.field.full{grid-column:1/-1}
-.field label{font-weight:800;font-size:.86rem;letter-spacing:.03em}
-.field input,.field select,.field textarea{border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;
-  border-radius:14px;padding:13px 15px;min-height:52px;width:100%;outline:none;transition:border-color .2s,background .2s}
-.field select option{color:var(--ink)}
-.field input::placeholder,.field textarea::placeholder{color:#9fc6d4}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--amber);background:rgba(255,255,255,.16)}
-.field input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1)}
-.res-form .btn{grid-column:1/-1;width:100%}
-.form-err{grid-column:1/-1;color:#ffd7c2;font-weight:700;font-size:.92rem;display:none}
-.form-err.show{display:block}
+.visit-points{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:14px;position:relative;z-index:1}
+.visit-points li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:#eef6f8}
+.visit-points svg{width:22px;height:22px;color:#f0e3c2;flex:none;margin-top:2px}
+.visit-points small{display:block;color:#bfe0ea;font-weight:500;font-size:.9rem}
+.res-actions{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
 
 /* ---------- FOOTER ---------- */
 footer{background:var(--teal-950);color:#cfe7ee;padding:70px 0 0}
@@ -242,11 +234,6 @@ footer{background:var(--teal-950);color:#cfe7ee;padding:70px 0 0}
 .foot-links{display:grid;justify-items:start}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding:24px 0 calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.9rem;color:#8fb8c7}
-.wa-float{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;
-  width:62px;height:62px;border-radius:50%;background:#22c15e;color:#fff;display:grid;place-items:center;
-  box-shadow:0 18px 34px -12px rgba(34,193,94,.8);text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
-.wa-float:hover{transform:scale(1.08) rotate(4deg)}
-.wa-float svg{width:30px;height:30px}
 
 @media(max-width:1020px){
   .hero-grid{grid-template-columns:1fr;gap:48px}
@@ -267,7 +254,6 @@ footer{background:var(--teal-950);color:#cfe7ee;padding:70px 0 0}
   .hero-stats{grid-template-columns:repeat(2,1fr)}
   .about-points{grid-template-columns:1fr}
   .price-chip{position:static;margin-top:18px;max-width:none}
-  .res-form{grid-template-columns:1fr}
   .res-card,.visit-body,.chart-card{padding:26px 22px}
   .space-body{padding:32px 24px}
   .foot-grid{grid-template-columns:1fr}
@@ -355,8 +341,6 @@ h1,h2,h3{font-weight:700}
 .res-card{background:#2e5563;border:1px solid rgba(255,255,255,.3)}
 .res-card::after{background:radial-gradient(circle,rgba(240,227,194,.28),transparent 65%)}
 .res-card>p{color:#dcebf0}
-.field input,.field select,.field textarea{border-color:rgba(255,255,255,.4)}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#f0e3c2}
 footer{background:linear-gradient(180deg,#2e5563,#22444f);color:#dcebf0;border-top:1px solid rgba(255,255,255,.35);position:relative;overflow:hidden}
 footer .wrap{position:relative;z-index:2}
 .foot-grid{grid-template-columns:1.5fr .75fr 1.05fr .95fr;gap:48px;padding-bottom:54px}
@@ -426,7 +410,7 @@ footer .wrap{position:relative;z-index:2}
       <a href="#menu">Menu</a>
       <a href="#fasilitas">Fasilitas</a>
       <a href="#lokasi">Lokasi</a>
-      <a class="nav-cta" href="#reservasi">Reservasi</a>
+      <a class="nav-cta" href="#lokasi">Kunjungi Kami</a>
     </nav>
     <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
   </div>
@@ -436,7 +420,7 @@ footer .wrap{position:relative;z-index:2}
     <a href="#menu">Menu</a>
     <a href="#fasilitas">Fasilitas</a>
     <a href="#lokasi">Lokasi</a>
-    <a href="#reservasi">Reservasi via WhatsApp</a>
+    <a href="#lokasi">Kunjungi Kami</a>
   </nav>
 </header>
 
@@ -450,9 +434,9 @@ footer .wrap{position:relative;z-index:2}
         <h1 data-hero>Kopi enak, ruang <span class="hl">nyaman<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 Q 60 2 100 8 T 197 6" fill="none" stroke="#f0e3c2" stroke-width="5" stroke-linecap="round"/></svg></span>,<br>kerja pun tenang.</h1>
         <p class="hero-sub" data-hero>Magkna Coffee &amp; Space di Padang Pasir menghadirkan dinding teal ikonik, booth oranye, dan working space khusus — tempat nugas, WFC, meeting, sampai nongkrong santai dalam satu atap.</p>
         <div class="hero-cta" data-hero>
-          <a class="btn btn-orange" href="#reservasi">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
-            Reservasi Sekarang
+          <a class="btn btn-orange" href="#lokasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            Datang Langsung
           </a>
           <a class="btn btn-ghost" href="#menu">Lihat Menu Magkna</a>
         </div>
@@ -529,7 +513,7 @@ footer .wrap{position:relative;z-index:2}
     <div class="sec-head" data-reveal>
       <span class="eyebrow">Pilih Ruangmu</span>
       <h2>Lima ruang, lima suasana.</h2>
-      <p>Setiap sudut Magkna dirancang untuk kebutuhan berbeda. Ketuk untuk melihat detailnya, lalu reservasi ruang favoritmu.</p>
+      <p>Setiap sudut Magkna dirancang untuk kebutuhan berbeda. Ketuk untuk melihat detailnya, lalu datang dan pilih ruang favoritmu.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Pilihan ruang" data-reveal id="spaceTabs"></div>
     <div class="space-panel" data-reveal id="spacePanel"></div>
@@ -562,7 +546,7 @@ footer .wrap{position:relative;z-index:2}
         <p class="mf-note">Buka setiap hari 09.00–23.00 WIB</p>
       </div>
     </div>
-    <div class="menu-note" data-reveal style="margin-top:22px"><b>Menu resmi Magkna.</b> Harga persis mengikuti menu terbaru. Untuk ketersediaan hari ini, konfirmasi lewat WhatsApp.</div>
+    <div class="menu-note" data-reveal style="margin-top:22px"><b>Menu resmi Magkna.</b> Harga persis mengikuti menu terbaru. Untuk ketersediaan hari ini, tanyakan lewat Instagram @magknacoffee.</div>
   </div>
 </section>
 
@@ -608,13 +592,13 @@ footer .wrap{position:relative;z-index:2}
   </div>
 </section>
 
-<!-- ============ LOKASI & RESERVASI ============ -->
+<!-- ============ LOKASI & KUNJUNGAN ============ -->
 <section class="visit" id="lokasi">
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <span class="eyebrow">Kunjungi Kami</span>
       <h2>Di jantung Padang Barat.</h2>
-      <p>Datang langsung atau amankan mejamu dulu lewat reservasi WhatsApp — terutama untuk meeting room dan rombongan.</p>
+      <p>Langsung datang dan pilih ruang favoritmu. Untuk rombongan atau meeting room, sapa kami dulu lewat Instagram @magknacoffee.</p>
     </div>
     <div class="visit-grid">
       <div class="visit-card" data-reveal>
@@ -641,50 +625,21 @@ footer .wrap{position:relative;z-index:2}
         </div>
       </div>
 
-      <div class="res-card" id="reservasi" data-reveal>
-        <h3>Reservasi via WhatsApp</h3>
-        <p>Isi detail kunjunganmu, kami siapkan pesan WhatsApp-nya. Tinggal kirim, tim Magkna yang konfirmasi ketersediaan meja.</p>
-        <form class="res-form" id="resForm" novalidate>
-          <div class="field">
-            <label for="fNama">Nama</label>
-            <input id="fNama" type="text" placeholder="Nama kamu" autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="fOrang">Jumlah orang</label>
-            <select id="fOrang">
-              <option value="1">1 orang</option><option value="2" selected>2 orang</option>
-              <option value="3">3 orang</option><option value="4">4 orang</option>
-              <option value="5">5 orang</option><option value="6">6 orang</option>
-              <option value="8">8 orang</option><option value="10">10 orang</option>
-              <option value="15">Sampai 15 orang (meeting)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="fTanggal">Tanggal</label>
-            <input id="fTanggal" type="date">
-          </div>
-          <div class="field">
-            <label for="fJam">Jam kedatangan</label>
-            <select id="fJam"></select>
-          </div>
-          <div class="field full">
-            <label for="fRuang">Pilihan ruang</label>
-            <select id="fRuang">
-              <option>Working Space</option><option>Indoor Space</option>
-              <option>Outdoor Space</option><option>Smoking Indoor (AC)</option>
-              <option>Meeting Room (privat, maks. 15 orang)</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="fCatatan">Catatan (opsional)</label>
-            <textarea id="fCatatan" rows="2" placeholder="Mis. dekat colokan, untuk ulang tahun, perlu LED TV…"></textarea>
-          </div>
-          <p class="form-err" id="formErr" role="alert"></p>
-          <button class="btn btn-orange" type="submit">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
-            Kirim Reservasi ke WhatsApp
-          </button>
-        </form>
+      <div class="res-card" id="datang" data-reveal>
+        <h3>Datang langsung, kami sambut.</h3>
+        <p>Pilih ruang yang paling pas untuk rencanamu hari ini, lalu langsung meluncur ke Padang Pasir. Tim Magkna siap menyambut dari pagi sampai malam.</p>
+        <ul class="visit-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Buka setiap hari, 09.00–23.00 WIB<small>Pagi untuk fokus kerja, malam untuk nongkrong santai.</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Lima pilihan ruang<small>Working space, indoor, outdoor, smoking indoor ber-AC, dan meeting room privat sampai 15 orang.</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Rombongan &amp; meeting room<small>Untuk grup besar, sapa kami dulu lewat Instagram supaya ruangmu siap saat tiba.</small></span></li>
+        </ul>
+        <div class="res-actions">
+          <a class="btn btn-orange" href="https://www.instagram.com/magknacoffee/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+            Instagram @magknacoffee
+          </a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Magkna+Coffee+%26+Space+Jl.+Cut+Muthia+No.7+Padang" target="_blank" rel="noopener">Petunjuk Arah</a>
+        </div>
       </div>
     </div>
   </div>
@@ -706,7 +661,7 @@ footer .wrap{position:relative;z-index:2}
         <h4>Navigasi</h4>
         <div class="foot-links">
           <a href="#tentang">Tentang</a><a href="#ruang">Ruang</a><a href="#menu">Menu</a>
-          <a href="#fasilitas">Fasilitas</a><a href="#lokasi">Lokasi</a><a href="#reservasi">Reservasi</a>
+          <a href="#fasilitas">Fasilitas</a><a href="#lokasi">Lokasi</a><a href="#datang">Datang Langsung</a>
         </div>
       </nav>
       <div>
@@ -714,7 +669,6 @@ footer .wrap{position:relative;z-index:2}
         <div class="foot-links">
           <a href="https://instagram.com/magknacoffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Instagram @magknacoffee</a>
           <a href="https://linktr.ee/magknacoffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7-7.1L11.5 5.5M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7 7.1l1.4-1.4"/></svg>linktr.ee/magknacoffee</a>
-          <a href="https://wa.me/6283145034237" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>WhatsApp +62 831-4503-4237</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Magkna+Coffee+%26+Space+Jl.+Cut+Muthia+No.7+Padang" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Jl. Cut Muthia No.7, Padang Pasir</a>
         </div>
       </div>
@@ -731,9 +685,6 @@ footer .wrap{position:relative;z-index:2}
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/6283145034237?text=Halo%20Magkna%20Coffee%20%26%20Space%2C%20saya%20mau%20bertanya." target="_blank" rel="noopener" aria-label="Chat WhatsApp Magkna">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
-</a>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
@@ -744,7 +695,6 @@ footer .wrap{position:relative;z-index:2}
 (function(){
 "use strict";
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var WA = "6283145034237";
 document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ---------- Marquee ---------- */
@@ -876,22 +826,12 @@ function renderSpace(s){
   spacePanel.innerHTML = media +
     '<div class="space-body"><span class="tag">'+s.tag+'</span><h3>'+s.title+'</h3><p>'+s.desc+'</p>'+
     '<ul class="space-feats">'+s.feats.map(function(f){return "<li>"+check+"<span>"+f+"</span></li>"}).join("")+'</ul>'+
-    '<a class="btn btn-orange" href="#reservasi" data-reserve="'+s.label+'">Reservasi Ruang Ini</a></div>';
+    '<a class="btn btn-orange" href="#lokasi">Datang ke Ruang Ini</a></div>';
   if(window.Motion && !reduced){
     Motion.animate(spacePanel.querySelector(".space-body"),{opacity:[0,1],x:[26,0]},{duration:.55,easing:[.22,1,.36,1]});
     var img=spacePanel.querySelector(".space-media img, .space-media .pattern");
     if(img) Motion.animate(img,{opacity:[0,1],scale:[1.06,1]},{duration:.7,easing:[.22,1,.36,1]});
   }
-  var btn=spacePanel.querySelector("[data-reserve]");
-  btn.addEventListener("click",function(e){
-    e.preventDefault();
-    var sel=document.getElementById("fRuang");
-    for(var i=0;i<sel.options.length;i++){
-      if(sel.options[i].text.indexOf(s.label.replace(" (AC)",""))===0){sel.selectedIndex=i;break}
-    }
-    var target=document.getElementById("reservasi");
-    if(lenis) lenis.scrollTo(target,{offset:-70}); else target.scrollIntoView({behavior:reduced?"auto":"smooth"});
-  });
 }
 renderSpace(spaces[0]);
 spaceTabs.addEventListener("click",function(e){
@@ -1110,39 +1050,6 @@ document.querySelectorAll("[data-pattern]").forEach(function(btn){
   });
 });
 
-/* ---------- Reservasi -> WhatsApp ---------- */
-var jamSel=document.getElementById("fJam");
-for(var h=9;h<=22;h++){
-  ["00","30"].forEach(function(m){
-    var o=document.createElement("option");
-    o.textContent=(h<10?"0":"")+h+"."+m+" WIB"; o.value=o.textContent;
-    if(h===19&&m==="00")o.selected=true;
-    jamSel.appendChild(o);
-  });
-}
-var tgl=document.getElementById("fTanggal");
-var today=new Date(); tgl.min=today.toISOString().slice(0,10); tgl.value=tgl.min;
-document.getElementById("resForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  var nama=document.getElementById("fNama").value.trim();
-  var err=document.getElementById("formErr");
-  if(!nama){err.textContent="Isi nama kamu dulu ya, supaya tim Magkna bisa menyapa dengan benar.";err.classList.add("show");
-    document.getElementById("fNama").focus();return}
-  if(!tgl.value){err.textContent="Pilih tanggal kunjungan dulu ya.";err.classList.add("show");tgl.focus();return}
-  err.classList.remove("show");
-  var tglFmt=new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})
-    .format(new Date(tgl.value+"T12:00:00"));
-  var catatan=document.getElementById("fCatatan").value.trim();
-  var msg="Halo Magkna Coffee & Space, saya mau reservasi.\n\n"+
-    "Nama: "+nama+"\n"+
-    "Tanggal: "+tglFmt+"\n"+
-    "Jam: "+jamSel.value+"\n"+
-    "Jumlah: "+document.getElementById("fOrang").value+" orang\n"+
-    "Ruang: "+document.getElementById("fRuang").value+
-    (catatan?"\nCatatan: "+catatan:"")+
-    "\n\nMohon info ketersediaannya. Terima kasih!";
-  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
-});
 })();
 </script>
 </body>
